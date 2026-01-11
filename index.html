@@ -2,49 +2,40 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <title>Unit Converter</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UnitFlow | Engineering Converter</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Unit<span>Flow</span></h1>
-            <p>Professional grade conversions with a smile.</p>
-        </header>
 
-        <main class="converter-card">
-            <div class="group">
-                <label>Category</label>
-                <select id="unitCategory">
-                    <option value="length">Length (m, km, ft, in)</option>
-                    <option value="mass">Mass (kg, g, lb, oz)</option>
-                    <option value="temp">Temperature (°C, °F, K)</option>
-                </select>
-            </div>
+<div class="container">
+    <h2>Unit Converter</h2>
 
-            <div class="conversion-grid">
-                <div class="group">
-                    <label>From</label>
-                    <input type="number" id="inputValue" placeholder="0.00">
-                    <select id="fromUnit"></select>
-                </div>
-                <div class="swap-icon">⇌</div>
-                <div class="group">
-                    <label>To</label>
-                    <input type="number" id="outputValue" readonly placeholder="0.00">
-                    <select id="toUnit"></select>
-                </div>
-            </div>
-
-            <button id="saveFav" class="btn-secondary">⭐ Save to Favorites</button>
-        </main>
-
-        <section class="favorites">
-            <h3>Recent Favorites</h3>
-            <ul id="favList"></ul>
-        </section>
+    <!-- Length Converter -->
+    <div class="section">
+        <h3>Length (Meter → Kilometer)</h3>
+        <input type="number" id="lengthValue" placeholder="Enter meters">
+        <button onclick="convertLength()">Convert</button>
+        <div class="result" id="lengthResult"></div>
     </div>
-    <script src="script.js"></script>
+
+    <!-- Temperature Converter -->
+    <div class="section">
+        <h3>Temperature (Celsius → Fahrenheit)</h3>
+        <input type="number" id="tempValue" placeholder="Enter °C">
+        <button onclick="convertTemp()">Convert</button>
+        <div class="result" id="tempResult"></div>
+    </div>
+
+    <!-- Weight Converter -->
+    <div class="section">
+        <h3>Weight (Kilogram → Gram)</h3>
+        <input type="number" id="weightValue" placeholder="Enter kg">
+        <button onclick="convertWeight()">Convert</button>
+        <div class="result" id="weightResult"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
